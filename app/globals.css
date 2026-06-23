@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: var(--bg);
+  --color-brand-card: var(--card);
+  --color-brand-accent: var(--accent);
+  --color-brand-primary: var(--primary);
+
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.6);
+    box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.9);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(var(--tx), var(--ty));
+  }
+}
+
+:root {
+  /* Light Mode (Beige & Rust Theme) */
+  --bg: #F4EBE1;
+  --card: #EADCCC;
+  --accent: #D2C0AB;
+  --primary: #B26A4A;
+  --text-main: #362A24;
+  --text-muted: #78695F;
+
+  --background: var(--bg);
+  --foreground: var(--text-main);
+}
+
+.dark {
+  /* Dark Mode (Space Theme) */
+  --bg: #0B0F19;
+  --card: #161B26;
+  --accent: #1E293B;
+  --primary: #06B6D4;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+
+  --background: var(--bg);
+  --foreground: var(--text-main);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom premium hover and animation utilities */
+.glow-on-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 10px 25px -5px rgba(246, 36, 64, 0.15), 0 8px 10px -6px rgba(246, 36, 64, 0.15);
+  transform: translateY(-2px);
+}
